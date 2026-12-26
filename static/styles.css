@@ -41,9 +41,9 @@
   --red: #9E2B25;
   --red-bg: #F9ECEA;
   --red-line: #E3B7B2;
-  --radius-s: 4px;
-  --radius-m: 6px;
-  --radius-l: 6px;
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 18px;
   --font: "Clash Display", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --shadow: none;
   --ease-apple: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -118,7 +118,7 @@ button {
   gap: 9px;
   color: var(--ink);
   text-decoration: none;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 .brand img {
@@ -399,7 +399,7 @@ button {
 
 .sk {
   background: #E9E5F5;
-  border-radius: 3px;
+  border-radius: 6px;
   animation: sk-pulse 1.8s ease-in-out infinite;
 }
 
@@ -416,14 +416,14 @@ button {
 .sk-title {
   width: min(68%, 420px);
   height: 26px;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 .sk-meta {
   width: 132px;
   height: 10px;
   margin-top: 12px;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 .sk-tabs {
@@ -437,7 +437,7 @@ button {
 .sk-tabs .sk {
   height: 12px;
   width: 62px;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 .sk-tabs .sk:nth-child(2) {
@@ -465,7 +465,7 @@ button {
 .sk-line {
   width: 100%;
   height: 12px;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 .sk-line.w-100 {
@@ -513,7 +513,7 @@ button {
   width: 112px;
   height: 14px;
   margin-top: 10px;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 .sk-box {
@@ -1001,7 +1001,7 @@ button {
 
 .md code {
   padding: 1px 5px;
-  border-radius: 3px;
+  border-radius: 6px;
   background: #F0EBFB;
   color: var(--ink);
   font: 500 0.9em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -1086,14 +1086,14 @@ button {
 .quiz-progress {
   height: 4px;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 999px;
   background: #E8E3F5;
 }
 
 .quiz-progress-fill {
   width: 0;
   height: 100%;
-  border-radius: 0;
+  border-radius: 999px;
   background: var(--brand);
   transition: width 300ms var(--ease-apple);
 }
@@ -1127,7 +1127,7 @@ button {
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 6px;
   transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
@@ -1205,7 +1205,7 @@ button {
   color: var(--brand-dark);
   text-decoration: underline;
   text-underline-offset: 3px;
-  border-radius: 3px;
+  border-radius: 6px;
 }
 
 .legal-card a:hover {
