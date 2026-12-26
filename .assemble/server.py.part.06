@@ -1,0 +1,78 @@
+            ServiceReplyError,
+            GuideError
+        )
+    )
+
+def call_model(model, messages, timeout):
+    request_data = {
+        "model": model,
+        "messages": messages,
+        "temperature": 0.2,
+        "max_tokens": MAX_OUTPUT_TOKENS,
+        "stream": False
+    }
+
+    req = Request(
+        API_URL,
+        data=json.dumps(request_data).encode("utf-8"),
+        headers={
+            "Authorization": "Bearer " + API_KEY,
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        method="POST"
+    )
+
+    with urlopen(req, timeout=timeout) as response:
+        raw = response.read()
+
+    try:
+        result = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise ServiceReplyError() from error
+
+    if not isinstance(result, dict):
+        raise ServiceReplyError()
+
+    choices = result.get("choices") or []
+
+    if not choices:
+        raise GuideError("The AI service sent no answer. Try again.")
+
+    choice = choices[0]
+    message = choice.get("message") or {}
+
+    text = extract_message_text(
+        message,
+        choice.get("finish_reason")
+    )
+
+    return parse_model_json(text)
+
+def http_error_message(code):
+    if code in (401, 403):
+        return (
+            "Apercu could not sign in to the AI service. "
+            "If this keeps happening, ask the person who set up Apercu "
+            "to check its AI access key."
+        )
+
+    if code in (404, 410):
+        return (
+            "The AI service Apercu uses is not available right now. "
+            "Ask the person who set up Apercu to check its settings."
+        )
+
+    if code == 429:
+        return "The AI service is busy right now. Wait a few seconds and try again."
+
+    return "The AI service had a problem. Try again in a moment."
+
+class Handler(BaseHTTPRequestHandler):
+
+    def end_headers(self):
+        for name, value in SECURITY_HEADERS.items():
+            self.send_header(name, value)
+        super().end_headers()
+
+    def accepts_gzip(self):

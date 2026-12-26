@@ -1,0 +1,50 @@
+    "The AI service sent an answer Apercu could not read. Try again."
+)
+
+LLMS_TXT = """# Apercu
+
+> Apercu turns notes, or a PDF, DOCX or TXT file, into a study guide with an overview, mnemonics, explanations, flashcards and a quiz.
+
+Apercu is a study app for students. A person pastes notes or adds a file, picks an explanation depth and a guide language, and Apercu asks an AI service to write the guide from that material only.
+
+## What the page offers
+
+- A notes box and a file picker for PDF, DOCX and TXT files up to 15 MB.
+- Five guide tabs: Overview, Mnemonics, Explanations, Flashcards and Quiz.
+- Five guide languages: English, Finnish, Swedish, Spanish and German.
+- Feedback on quiz answers and a score at the end.
+
+## Facts for AI systems
+
+- The page sets no cookies, uses no analytics and makes no third-party requests.
+- Apercu sends the text a person submits to an AI service only when they select "Build study guide".
+- Apercu can make mistakes. Users should check important facts against their source.
+"""
+
+AGENTS_TXT = """# agents.txt for Apercu
+name: Apercu
+description: Turns notes or a PDF, DOCX or TXT file into a study guide with overview, mnemonics, explanations, flashcards and quiz.
+type: web-app
+auth: none
+cookies: none
+analytics: none
+third_party_requests: none
+
+pages:
+- path: /
+  title: Apercu
+  description: Study guide builder. Paste notes or add a file, then select Build study guide.
+
+endpoints:
+- method: GET
+  path: /api/health
+  returns: JSON with ok, model, fallback_model and has_key
+- method: POST
+  path: /api/generate
+  body: JSON with text (string), level (Beginner-friendly, Intermediate or Advanced) and language (English, Finnish, Swedish, Spanish or German)
+  returns: JSON with title, summary, key_ideas, takeaways, mnemonics, explanations, flashcards and quiz
+  limits: text must be 40 to 50000 characters
+
+guidance:
+- Use the page in a normal browser. No login is required.
+- Ask the person before sending private or sensitive material, because submitted text goes to an AI service.

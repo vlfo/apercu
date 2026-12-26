@@ -1,0 +1,62 @@
+                    "Ask the person who set up Apercu to add the AI access key."
+                )
+            })
+            return
+
+        try:
+            try:
+                length = int(self.headers.get("Content-Length") or "0")
+            except ValueError:
+                length = 0
+
+            if length <= 0 or length > MAX_REQUEST_BYTES:
+                self.send_json(413, {
+                    "error": "The request is empty or too large."
+                })
+                return
+
+            try:
+                payload = json.loads(self.rfile.read(length))
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                self.send_json(400, {
+                    "error": "The request could not be read. Reload the page and try again."
+                })
+                return
+
+            if not isinstance(payload, dict):
+                self.send_json(400, {
+                    "error": "The request could not be read. Reload the page and try again."
+                })
+                return
+
+            source = str(payload.get("text", "")).strip()
+
+            if not source:
+                self.send_json(400, {
+                    "error": "Add your notes or a file first."
+                })
+                return
+
+            if len(source) < MIN_SOURCE_LENGTH:
+                self.send_json(400, {
+                    "error": (
+                        "Add a little more text. A guide needs at least "
+                        f"{MIN_SOURCE_LENGTH} characters to work with."
+                    )
+                })
+                return
+
+            source = source[:MAX_SOURCE_LENGTH]
+
+            level = LEVELS.get(
+                str(payload.get("level", "")),
+                LEVELS["Beginner-friendly"]
+            )
+
+            language = str(payload.get("language", "")).strip()
+            if language not in LANGUAGES:
+                language = "English"
+
+            user_prompt = (
+                f"Output language: {language}. "
+                f"Explanation level: {level}.\n"

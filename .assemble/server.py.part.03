@@ -1,0 +1,31 @@
+- Every point must be specific and complete. Write full claims with the reason or effect included, not labels like "Important terms". No filler, fake enthusiasm, generic advice or long introductions.
+- Mnemonics must fit the exact facts in the source. Use real memory techniques: acronym, first-letter sentence, vivid story, rhyme, number pattern or analogy. A mnemonic must help recall the actual content, not just restate it. Never force a bad mnemonic.
+- Explanations must make the idea simple first, then show a concrete example from the source, or a realistic case built only from source facts.
+- Flashcards must test one idea each, with a clear question and a short, complete answer.
+- Quiz questions must test understanding and application, not word matching. Make the wrong options plausible and clearly wrong. Always give four options.
+
+Return valid JSON only, with no markdown, using this exact structure:
+{
+  "title": "short, specific title",
+  "summary": "overview in 4 to 6 sentences that covers the main point, how the parts connect and why it matters",
+  "key_ideas": ["5 to 6 complete points"],
+  "takeaways": ["4 to 5 complete points"],
+  "mnemonics": [{"concept": "...", "mnemonic": "...", "why_it_works": "..."}],
+  "explanations": [{"concept": "...", "explanation": "...", "example": "..."}],
+  "flashcards": [{"question": "...", "answer": "..."}],
+  "quiz": [{"question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0, "explanation": "..."}]
+}
+Create 5 to 6 key ideas, 4 to 5 takeaways, 3 mnemonics when the source supports them (otherwise the best 1 to 2 useful ones), 4 explanations, 8 flashcards and 5 multiple-choice questions.
+Fill every item with a different fact supported by the source. Use fewer items only when the source truly has no more facts.
+Keep each answer concise while still complete. answer_index must be a zero-based integer that points to the correct option.
+"""
+
+def clean_text(value):
+    if value is None:
+        return ""
+    return str(value).strip()
+
+def text_list(value):
+    if not isinstance(value, list):
+        return []
+

@@ -1,0 +1,49 @@
+    <a class="brand" href="/" aria-label="Apercu home">
+      <img src="/static/logo.svg" width="38" height="38" alt="">
+      <span>Apercu</span>
+    </a>
+  </header>
+
+  <main class="layout">
+    <section class="intake" aria-labelledby="page-title">
+      <h1 id="page-title">Turn your notes into a study guide.</h1>
+
+      <form class="card form" id="build-form" novalidate>
+        <div class="field" id="notes-field">
+          <label class="label" for="source">Notes</label>
+          <textarea class="textarea" id="source" placeholder="Paste notes, a reading, or class material"></textarea>
+        </div>
+
+        <div class="drop" id="drop">
+          <div class="drop-empty" id="drop-empty">
+            <div class="drop-copy">
+              <strong>Drop a file here</strong>
+              <span>PDF, DOCX or TXT, <span class="nowrap">up to 15 MB</span></span>
+            </div>
+            <button type="button" class="btn quiet" id="choose">Choose file</button>
+          </div>
+          <div class="drop-file" id="drop-file" hidden>
+            <div class="drop-copy">
+              <strong id="file-name"></strong>
+              <span id="file-size"></span>
+            </div>
+            <button type="button" class="btn quiet" id="remove">Remove</button>
+          </div>
+        </div>
+        <input id="file" type="file" accept=".pdf,.docx,.txt" hidden>
+        <p class="file-error" id="file-error" role="alert" hidden></p>
+
+        <div class="row">
+          <div class="field">
+            <label class="label" for="level">Explanation depth</label>
+            <select class="select" id="level">
+              <option value="Beginner-friendly">Plain language</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="language">Guide language</label>
+            <select class="select" id="language">
+              <option>English</option>
+              <option>Finnish</option>

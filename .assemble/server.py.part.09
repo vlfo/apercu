@@ -1,0 +1,69 @@
+                    and 'name="twitter:card"' not in line
+                ]
+                body = "".join(kept).encode("utf-8")
+            self.send_bytes(
+                body,
+                "text/html; charset=utf-8",
+                "no-store"
+            )
+            return
+
+        if path == "/robots.txt":
+            body = "User-agent: *\nAllow: /\n"
+            self.send_bytes(
+                body.encode("utf-8"),
+                "text/plain; charset=utf-8",
+                "public, max-age=3600"
+            )
+            return
+
+        if path == "/llms.txt":
+            body = LLMS_TXT.encode("utf-8")
+            self.send_bytes(
+                body,
+                "text/plain; charset=utf-8",
+                "public, max-age=3600"
+            )
+            return
+
+        if path == "/agents.txt":
+            body = AGENTS_TXT.encode("utf-8")
+            self.send_bytes(
+                body,
+                "text/plain; charset=utf-8",
+                "public, max-age=3600"
+            )
+            return
+
+        if path == "/site.webmanifest":
+            self.send_bytes(
+                WEB_MANIFEST.encode("utf-8"),
+                "application/manifest+json; charset=utf-8",
+                "public, max-age=3600"
+            )
+            return
+
+        if path == "/favicon.ico":
+            self.send_file(
+                ROOT / "static" / "icons" / "favicon-32.png",
+                "image/png",
+                "public, max-age=86400"
+            )
+            return
+
+        if path.startswith("/static/"):
+            self.serve_static(path[len("/static/"):])
+            return
+
+        self.send_error(404)
+
+    def do_POST(self):
+        if urlsplit(self.path).path != "/api/generate":
+            self.send_error(404)
+            return
+
+        if not API_KEY:
+            print("NVIDIA_API_KEY is missing. Add it to .env and restart Apercu.")
+            self.send_json(503, {
+                "error": (
+                    "Apercu is not connected to the AI service yet. "

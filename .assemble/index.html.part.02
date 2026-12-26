@@ -1,0 +1,32 @@
+              <option>Swedish</option>
+              <option>Spanish</option>
+              <option>German</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn primary" id="build" type="submit">Build study guide</button>
+        <p class="privacy">Apercu sends your text to an AI service. Do not upload private material.</p>
+      </form>
+    </section>
+
+    <section class="card guide" id="guide" aria-label="Study guide">
+      <div class="notice" id="notice" role="alert" hidden></div>
+      <div id="guide-view">
+        <div class="empty">
+          <h2>Your study guide will appear here</h2>
+          <p>You get an overview, mnemonics, explanations, flashcards and a quiz from the material you add.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Apercu can make mistakes. Check important facts against your source.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Apercu needs JavaScript to build study guides. Turn it on and reload the page.</p>
+  </noscript>
+</body>
+</html>

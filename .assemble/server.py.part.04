@@ -1,0 +1,81 @@
+    return [
+        clean_text(item)
+        for item in value
+        if clean_text(item)
+    ]
+
+def object_list(value, fields):
+    if not isinstance(value, list):
+        return []
+
+    result = []
+
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+
+        clean = {
+            field: clean_text(item.get(field))
+            for field in fields
+        }
+
+        if any(clean.values()):
+            result.append(clean)
+
+    return result
+
+def normalize_kit(data):
+    quiz = []
+
+    for item in (data.get("quiz") if isinstance(data.get("quiz"), list) else []):
+        if not isinstance(item, dict):
+            continue
+
+        options = text_list(item.get("options"))
+
+        if not options:
+            continue
+
+        try:
+            answer_index = int(item.get("answer_index", 0))
+        except (TypeError, ValueError):
+            answer_index = 0
+
+        if not 0 <= answer_index < len(options):
+            answer_index = 0
+
+        quiz.append({
+            "question": clean_text(item.get("question")),
+            "options": options,
+            "answer_index": answer_index,
+            "explanation": clean_text(item.get("explanation"))
+        })
+
+    return {
+        "title": clean_text(data.get("title")),
+        "summary": clean_text(data.get("summary")),
+        "key_ideas": text_list(data.get("key_ideas")),
+        "takeaways": text_list(data.get("takeaways")),
+        "mnemonics": object_list(
+            data.get("mnemonics"),
+            ("concept", "mnemonic", "why_it_works")
+        ),
+        "explanations": object_list(
+            data.get("explanations"),
+            ("concept", "explanation", "example")
+        ),
+        "flashcards": object_list(
+            data.get("flashcards"),
+            ("question", "answer")
+        ),
+        "quiz": quiz
+    }
+
+def parse_model_json(content):
+    if not isinstance(content, str) or not content.strip():
+        raise GuideError(
+            "The AI service sent an empty answer. Try again."
+        )
+
+    content = content.strip()
+
