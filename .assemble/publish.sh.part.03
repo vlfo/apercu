@@ -1,9 +1,0 @@
-# Commit 4: remove the temporary build parts and this workflow
-git rm -r -q .assemble .github/workflows/assemble.yml
-git commit -q -F - <<'MSG'
-Remove the temporary build parts and publish workflow
-MSG
-echo "commit 4 done"
-
-git push origin HEAD:main
-echo "pushed"
