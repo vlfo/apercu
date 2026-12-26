@@ -94,13 +94,13 @@ UNREADABLE_MESSAGE = (
 
 LLMS_TXT = """# Apercu
 
-> Apercu turns notes, or a PDF, DOCX or TXT file, into a study guide with an overview, mnemonics, explanations, flashcards, a quiz of 10 or more questions and extra sections in Markdown.
+> Apercu turns notes, or a PDF, DOCX, TXT or MD file, into a study guide with an overview, mnemonics, explanations, flashcards, a quiz of 10 or more questions and extra sections in Markdown.
 
 Apercu is a study app for students. A person pastes notes or adds a file, picks an explanation depth and a guide language, and Apercu asks an AI service to write the guide from that material only.
 
 ## What the page offers
 
-- A notes box and a file picker for PDF, DOCX and TXT files up to 15 MB.
+- A notes box and a file picker for PDF, DOCX, TXT and MD files up to 15 MB.
 - Guide tabs: Overview, Mnemonics, Explanations, Flashcards, Quiz, plus 2 to 4 extra sections that the AI writes for the material.
 - Markdown in guide text: bold, italic, code, lists, quotes and subheadings.
 - A quiz with at least 10 multiple-choice questions, feedback on each answer, a progress bar and a score at the end.
@@ -116,7 +116,7 @@ Apercu is a study app for students. A person pastes notes or adds a file, picks 
 
 AGENTS_TXT = """# agents.txt for Apercu
 name: Apercu
-description: Turns notes or a PDF, DOCX or TXT file into a study guide with overview, mnemonics, explanations, flashcards, a quiz of 10 or more questions and extra sections in Markdown.
+description: Turns notes or a PDF, DOCX, TXT or MD file into a study guide with overview, mnemonics, explanations, flashcards, a quiz of 10 or more questions and extra sections in Markdown.
 type: web-app
 auth: none
 cookies: none

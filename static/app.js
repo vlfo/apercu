@@ -6,7 +6,7 @@
   const MIN_SOURCE_LENGTH = 40;
   const MAX_SOURCE_LENGTH = 50000;
   const MAX_FILE_BYTES = 15 * 1024 * 1024;
-  const ALLOWED_EXTENSIONS = new Set(["pdf", "docx", "txt"]);
+  const ALLOWED_EXTENSIONS = new Set(["pdf", "docx", "txt", "md"]);
   const REQUEST_ABORT_MS = 260000;
   const SLOW_NOTICE_MS = 20000;
   const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
@@ -272,7 +272,7 @@
 
     if (!ALLOWED_EXTENSIONS.has(extensionOf(file.name))) {
       clearFile();
-      showFileError("That file type is not supported. Use a PDF, DOCX or TXT file.");
+      showFileError("That file type is not supported. Use a PDF, DOCX, TXT or MD file.");
       return;
     }
 
@@ -383,7 +383,7 @@
   async function extractText(file) {
     const extension = extensionOf(file.name);
 
-    if (extension === "txt") {
+    if (extension === "txt" || extension === "md") {
       return file.text();
     }
 
@@ -397,7 +397,7 @@
       return readPdf(file);
     }
 
-    throw new Error("That file type is not supported. Use a PDF, DOCX or TXT file.");
+    throw new Error("That file type is not supported. Use a PDF, DOCX, TXT or MD file.");
   }
 
   /* States */

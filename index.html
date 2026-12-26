@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apercu: study guides from your notes</title>
-  <meta name="description" content="Turn your notes or a PDF, DOCX or TXT file into a study guide with an overview, mnemonics, explanations, flashcards and a quiz.">
+  <meta name="description" content="Turn your notes or a PDF, DOCX, TXT or MD file into a study guide with an overview, mnemonics, explanations, flashcards and a quiz.">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="canonical" href="__SITE_URL__/">
   <meta property="og:type" content="website">
@@ -51,7 +51,7 @@
           <div class="drop-empty" id="drop-empty">
             <div class="drop-copy">
               <strong>Drop a file here</strong>
-              <span>PDF, DOCX or TXT, <span class="nowrap">up to 15 MB</span></span>
+              <span>PDF, DOCX, TXT or MD, <span class="nowrap">up to 15 MB</span></span>
             </div>
             <button type="button" class="btn quiet" id="choose">Choose file</button>
           </div>
@@ -63,7 +63,7 @@
             <button type="button" class="btn quiet" id="remove">Remove</button>
           </div>
         </div>
-        <input id="file" type="file" accept=".pdf,.docx,.txt" hidden>
+        <input id="file" type="file" accept=".pdf,.docx,.txt,.md" hidden>
         <p class="file-error" id="file-error" role="alert" hidden></p>
 
         <div class="row">
