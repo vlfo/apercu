@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Apercu">
+  <defs>
+    <linearGradient id="loop" x1="24" y1="18" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4F1FF"/>
+      <stop offset=".32" stop-color="#D9CDFD"/>
+      <stop offset=".64" stop-color="#A98CF7"/>
+      <stop offset="1" stop-color="#7350EF"/>
+    </linearGradient>
+    <linearGradient id="band" x1="28" y1="108" x2="104" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6B48EE"/>
+      <stop offset=".5" stop-color="#A689F7"/>
+      <stop offset="1" stop-color="#E9E1FE"/>
+    </linearGradient>
+  </defs>
+  <path d="M30 100 57.5 31c3-8.5 10-8.5 13 0l31.5 73" fill="none" stroke="url(#loop)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 100c13-22 52-25 70 0" fill="none" stroke="url(#band)" stroke-width="18" stroke-linecap="round"/>
+</svg>
