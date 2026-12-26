@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$GITHUB_WORKSPACE"
+
+A=.assemble
+T=/tmp/apercu-publish
+rm -rf "$T" && mkdir -p "$T"
+
+cat $A/styles.part.* > "$T/final.css"
+cat $A/privacy.html.part.* > "$T/privacy.html"
+cat $A/terms.html.part.* > "$T/terms.html"
+cat $A/server.patch.part.* > "$T/server.patch"
+cat $A/index.patch.part.* > "$T/index.patch"
+cat $A/mix.py.part.* > "$T/mix.py"
+
+sha() { sha256sum "$1" | cut -d' ' -f1; }
+check() { if [ "$(sha "$1")" != "$2" ]; then echo "hash mismatch: $1"; exit 1; fi; }
+
+check "$T/final.css" f9ec17fe4b6b29635e9151516ba90720bf159c7341e41794453739018b7fa140
+check "$T/privacy.html" 8489e8da429769245f9a775b23feb33eb29f3bf299e1ac0f3fffa9a266eae9c6
+check "$T/terms.html" a474e19d13001952995f7fd4a27281d356aee6f849175c7b69a5ec54854698ba
+check "$T/mix.py" cba88539b4ff50d854dcf07b55f145f2bbf4e5be5f496e1b59bbf917f4b0c50d
+echo "parts ok"
+
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+python3 "$T/mix.py" static/styles.css "$T/final.css" "$T/stages"
+check "$T/stages/v3.css" f9ec17fe4b6b29635e9151516ba90720bf159c7341e41794453739018b7fa140
+
+# Commit 1: page frame, form and footer
+cp "$T/stages/v1.css" static/styles.css
+git add static/styles.css
+git commit -q -F - <<'MSG'
+Rework the page frame, form and footer styles
+
+- Replace the purple cards and soft shadows with flat hairline panels on a warm grey paper.
+- Tighten the header, title scale and column spacing.
+- Use plain bordered fields and a flat primary button.
+- Add a top rule and a tidy link row to the footer.
+MSG
+echo "commit 1 done"
+
+# Commit 2: guide header, tabs and quiz progress
+cp "$T/stages/v2.css" static/styles.css
+git add static/styles.css
+git commit -q -F - <<'MSG'
+Refine the guide header, tabs and quiz progress
+
+- Flatten the guide panel and align the empty state to the left.
+- Put the guide title and the Download .md button on one row.
+- Replace pill tabs with underlined tabs and a thinner indicator.
+- Slim the quiz progress bar and calm the panel transitions.
+MSG
+echo "commit 2 done"
+
+# Commit 3: study cards, quiz answers, Markdown and legal pages
+cp "$T/stages/v3.css" static/styles.css
+git add static/styles.css
+git commit -q -F - <<'MSG'
+Restyle study cards, quiz answers, Markdown and legal pages
+
+- Separate cards with rules instead of boxes.
+- Restyle flashcards, quiz options, feedback and the score line.
+- Set Markdown content and the loading skeleton to the new palette.

@@ -1,0 +1,20 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.assemble/**'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish changes in separate commits
+        run: |
+          cat .assemble/publish.part.* > /tmp/publish.sh
+          bash /tmp/publish.sh

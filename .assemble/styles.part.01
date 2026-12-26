@@ -1,0 +1,137 @@
+  padding: 28px 32px 0;
+}
+
+.intake h1 {
+  margin: 0 0 20px;
+  font-size: clamp(32px, 3.2vw, 42px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow);
+}
+
+/* Form */
+
+.form {
+  padding: 22px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 11px 12px;
+  resize: vertical;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.6;
+  transition: border-color 150ms ease;
+}
+
+.textarea::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.textarea:hover {
+  border-color: #9EA298;
+}
+
+.textarea:focus {
+  border-color: var(--brand);
+  outline-offset: 0;
+}
+
+.select {
+  width: 100%;
+  height: 42px;
+  padding: 0 32px 0 11px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%236A736C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center / 12px 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.select:hover {
+  border-color: #9EA298;
+}
+
+.select:focus {
+  border-color: var(--brand);
+  outline-offset: 0;
+}
+
+.drop {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--brand-softer);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.drop.drag {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.drop-empty,
+.drop-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drop-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.drop-copy strong {
+  overflow: hidden;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drop-copy span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;

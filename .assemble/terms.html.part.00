@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Use and Terms of Service: Apercu</title>
+  <meta name="description" content="The rules for using Apercu, a study guide builder that uses an AI service.">
+  <meta name="theme-color" content="#F6F5FB">
+  <link rel="canonical" href="__SITE_URL__/terms">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/static/icons/icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Apercu home">
+      <img src="/static/logo.svg" width="38" height="38" alt="">
+      <span>Apercu</span>
+    </a>
+  </header>
+
+  <main class="legal">
+    <div class="legal-inner">
+      <h1>Terms of Use</h1>
+      <p class="legal-updated">Also known as the Terms of Service. Last updated: December 26, 2026</p>
+
+      <article class="card legal-card">
+        <h2>1. Agreement</h2>
+        <p>These Terms of Use, also called the Terms of Service, cover your use of Apercu. By using the page, you agree to these terms. If you do not agree, do not use Apercu.</p>
+
+        <h2>2. What Apercu does</h2>
+        <p>Apercu builds a study guide from notes you paste or text from a PDF, DOCX or TXT file that you add. Apercu sends your text to an AI service from NVIDIA. The AI writes the guide: an overview, key ideas, mnemonics, explanations, flashcards, a quiz and extra sections.</p>
+
+        <h2>3. AI content can be wrong</h2>
+        <p>An AI service writes the guide. It can make mistakes, leave out facts or write something that is not in your source. Apercu is a study aid, not an authority. Always check important facts against your source and against your teacher or textbook.</p>
+
+        <h2>4. Use as a study aid</h2>
+        <p>You may use Apercu for personal study and teaching. You must still follow the rules of your school or course. Do not use a guide where the rules forbid help from an AI tool.</p>
+
+        <h2>5. What you may not do</h2>
+        <ul>
+          <li>Do not break any law or the rights of other people.</li>
+          <li>Do not add private, secret or personal data of another person without their permission.</li>

@@ -1,0 +1,170 @@
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notice-enter {
+  animation: panel-in 180ms ease both;
+}
+
+.view-enter {
+  animation: view-in 260ms ease both;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-enter {
+  animation: panel-in 180ms ease both;
+}
+
+.lead {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.sec-title {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.points {
+  display: grid;
+  gap: 8px;
+  max-width: 66ch;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.points li {
+  padding-left: 3px;
+}
+
+.points li::marker {
+  color: var(--brand);
+}
+
+.takeaways {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid #D3DDD4;
+  border-radius: var(--radius-m);
+  background: #EDF2EC;
+}
+
+.takeaways .sec-title {
+  margin-bottom: 8px;
+}
+
+.stack {
+  display: grid;
+  gap: 0;
+}
+
+.card-item {
+  padding: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+.stack > .card-item:first-child {
+  padding-top: 2px;
+  border-top: 0;
+}
+
+.card-title {
+  margin: 0 0 6px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.card-item p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.card-item .cue {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.card-item .note {
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+.card-item .note strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.example {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  background: #F3F4EF;
+}
+
+.example span {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.card-item .example p {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* Flashcards */
+
+.card-item .flash-q {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.flash-toggle {
+  margin-top: 12px;
+  padding: 8px 11px;
+  border: 1px solid var(--line-strong);

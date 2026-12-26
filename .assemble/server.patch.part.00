@@ -1,0 +1,74 @@
+diff --git a/server.py b/server.py
+index f980795..07460ae 100644
+--- a/server.py
++++ b/server.py
+@@ -618,6 +618,30 @@ class Handler(BaseHTTPRequestHandler):
+ 
+         self.send_file(target, content_type, cache)
+ 
++    def send_page(self, filename):
++        try:
++            html = (ROOT / filename).read_text(encoding="utf-8")
++        except OSError:
++            self.send_error(404)
++            return
++
++        site = self.configured_site_url()
++        if site:
++            body = html.replace("__SITE_URL__", site).encode("utf-8")
++        else:
++            kept = [
++                line for line in html.splitlines(keepends=True)
++                if "__SITE_URL__" not in line
++                and 'property="og:image:' not in line
++                and 'name="twitter:card"' not in line
++            ]
++            body = "".join(kept).encode("utf-8")
++        self.send_bytes(
++            body,
++            "text/html; charset=utf-8",
++            "no-store"
++        )
++
+     def do_GET(self):
+         path = urlsplit(self.path).path
+ 
+@@ -631,28 +655,17 @@ class Handler(BaseHTTPRequestHandler):
+             return
+ 
+         if path in ("/", "/index.html"):
+-            try:
+-                html = (ROOT / "index.html").read_text(encoding="utf-8")
+-            except OSError:
+-                self.send_error(404)
+-                return
++            self.send_page("index.html")
++            return
+ 
+-            site = self.configured_site_url()
+-            if site:
+-                body = html.replace("__SITE_URL__", site).encode("utf-8")
+-            else:
+-                kept = [
+-                    line for line in html.splitlines(keepends=True)
+-                    if "__SITE_URL__" not in line
+-                    and 'property="og:image:' not in line
+-                    and 'name="twitter:card"' not in line
+-                ]
+-                body = "".join(kept).encode("utf-8")
+-            self.send_bytes(
+-                body,
+-                "text/html; charset=utf-8",
+-                "no-store"
+-            )
++        clean = path.rstrip("/")
++
++        if clean == "/privacy":
++            self.send_page("privacy.html")
++            return
++
++        if clean in ("/terms", "/terms-of-use", "/terms-of-service"):
++            self.send_page("terms.html")
+             return
+ 
+         if path == "/robots.txt":
