@@ -1,0 +1,4 @@
+/freebuff-sites-build/
+.env
+__pycache__/
+*.pyc
