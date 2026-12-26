@@ -1,15 +1,13 @@
 # Apercu brand assets
 
-These files are the visual assets the Apercu page uses. They are self-hosted so the page makes no third-party requests.
+These are the visual assets of the Apercu page. They are self-hosted so the page makes no third-party requests.
 
 | File | Use |
 | --- | --- |
 | `logo.svg` | Header logo and SVG favicon |
 | `icons/favicon-32.png` | 32 px browser favicon (also served at `/favicon.ico`) |
 | `icons/apple-touch-icon.png` | 180 px home screen icon for iOS |
-| `icons/icon-192.png`, `icons/icon-512.png` | Web app icons listed in `site.webmanifest` |
-| `og-image.png` | 1200 x 630 link preview image for social shares |
-| `fonts/clash-display-{400,500,600}.woff2` | Clash Display in three weights; the page uses only these weights |
+| `icons/icon-192.png` | 192 px web app icon for `site.webmanifest` |
 
 ## Logo
 
@@ -19,8 +17,8 @@ The mark is a ribbon-style letter A drawn as SVG with two violet gradients (pale
 
 Clash Display by Indian Type Foundry, from Fontshare: https://www.fontshare.com/fonts/clash-display
 
-License: ITF Free Font License, free for personal and commercial use. See `fonts/README.txt`. The three files are subsets that cover Basic Latin, Latin-1, general punctuation and the euro and trademark signs.
+License: ITF Free Font License, free for personal and commercial use. See `fonts/README.txt`. The page self-hosts three subsets (weights 400, 500 and 600) that cover Basic Latin, Latin-1, general punctuation and the euro and trademark signs. The font files are not stored in this repository.
 
-## Regenerating the PNG files
+## Other images
 
-Render `logo.svg` in a browser at the needed size on a white background for the app icons, on a transparent background for the favicon, and build the 1200 x 630 link image with Clash Display on the paper colour. Keep the same file names so the HTML links still work.
+The 512 px web app icon and the 1200 x 630 link preview image are not stored in this repository either. To rebuild them, render `logo.svg` in a browser at the needed size on a white background for the app icons, on a transparent background for the favicon, and build the 1200 x 630 link image with Clash Display on the paper colour. Keep the same file names (`icons/icon-512.png`, `og-image.png`) so the HTML links still work.
