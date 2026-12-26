@@ -481,7 +481,12 @@
       titleWrap.append(el("p", "guide-meta", meta));
     }
 
-    headTop.append(titleWrap);
+    const actions = el("div", "guide-actions");
+    const download = el("button", "btn quiet small", "Download .md");
+    download.type = "button";
+    download.addEventListener("click", downloadMarkdown);
+    actions.append(download);
+    headTop.append(titleWrap, actions);
     head.append(headTop);
 
     const tablist = el("div", "tabs");
@@ -708,7 +713,7 @@
     panel.append(stack);
   }
 
-  /* Extra AI sections */
+  /* Extra AI sections and export */
 
   function renderSection(panel, index) {
     const sections = extraSections();
@@ -725,6 +730,89 @@
     panel.append(block);
   }
 
+  function buildGuideMarkdown() {
+    const lines = [];
+    const meta = [guideLevel, guideLanguage].filter(Boolean).join(", ");
+
+    lines.push("# " + (kit.title || "Study guide"), "");
+    if (meta) lines.push("_" + meta + "_", "");
+
+    if (kit.summary) lines.push("## Overview", "", kit.summary, "");
+
+    if ((kit.key_ideas || []).length) {
+      lines.push("### Key ideas", "");
+      kit.key_ideas.forEach((item) => lines.push("- " + item));
+      lines.push("");
+    }
+
+    if ((kit.takeaways || []).length) {
+      lines.push("### Key takeaways", "");
+      kit.takeaways.forEach((item) => lines.push("- " + item));
+      lines.push("");
+    }
+
+    extraSections().forEach((section) => lines.push("## " + section.title, "", section.body, ""));
+
+    if ((kit.mnemonics || []).length) {
+      lines.push("## Mnemonics", "");
+      kit.mnemonics.forEach((item) => {
+        lines.push("### " + item.concept, "", "**" + item.mnemonic + "**", "");
+        if (item.why_it_works) lines.push("Why it works: " + item.why_it_works, "");
+      });
+    }
+
+    if ((kit.explanations || []).length) {
+      lines.push("## Explanations", "");
+      kit.explanations.forEach((item) => {
+        lines.push("### " + item.concept, "", item.explanation, "");
+        if (item.example) lines.push("> Example: " + item.example, "");
+      });
+    }
+
+    if ((kit.flashcards || []).length) {
+      lines.push("## Flashcards", "");
+      kit.flashcards.forEach((item, index) => {
+        lines.push((index + 1) + ". **Q:** " + item.question, "   **A:** " + item.answer);
+      });
+      lines.push("");
+    }
+
+    if ((kit.quiz || []).length) {
+      lines.push("## Quiz", "");
+      kit.quiz.forEach((item, index) => {
+        lines.push("### " + (index + 1) + ". " + item.question, "");
+        (item.options || []).forEach((option, optionIndex) => {
+          lines.push("- " + (OPTION_LETTERS[optionIndex] || optionIndex + 1) + ") " + option);
+        });
+        const correct = Number(item.answer_index);
+        const letter = OPTION_LETTERS[correct] || String(correct + 1);
+        lines.push("", "**Answer:** " + letter + (item.explanation ? " - " + item.explanation : ""), "");
+      });
+    }
+
+    lines.push("---", "", "Made with Apercu. Check important facts against your source.", "");
+    return lines.join("\n");
+  }
+
+  function downloadMarkdown() {
+    if (!kit) return;
+
+    const blob = new Blob([buildGuideMarkdown()], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const slug = String(kit.title || "apercu-study-guide")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60) || "apercu-study-guide";
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = slug + ".md";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
   /* Quiz */
 
   function renderQuiz(panel) {
@@ -734,6 +822,16 @@
       panel.append(el("p", "empty-note", "Apercu made no quiz questions for this material."));
       return;
     }
+
+    const progress = el("div", "quiz-progress-wrap");
+    const progressText = el("p", "quiz-progress-text", "0 of " + items.length + " answered");
+    progressText.id = "quiz-progress-text";
+    const track = el("div", "quiz-progress");
+    const fill = el("div", "quiz-progress-fill");
+    fill.id = "quiz-progress-fill";
+    track.append(fill);
+    progress.append(progressText, track);
+    panel.append(progress);
 
     const stack = el("div", "stack");
     stack.id = "quiz-stack";
@@ -835,7 +933,12 @@
       }
     }
 
+    const progressText = $("quiz-progress-text");
+    const progressFill = $("quiz-progress-fill");
     const answered = Object.keys(quizState).length;
+
+    if (progressText) progressText.textContent = answered + " of " + quiz.length + " answered";
+    if (progressFill) progressFill.style.width = Math.round((answered / quiz.length) * 100) + "%";
 
     const score = $("quiz-score");
     if (score) {

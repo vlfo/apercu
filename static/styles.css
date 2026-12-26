@@ -1054,6 +1054,57 @@ button {
   max-width: 70ch;
 }
 
+/* Guide actions and quiz progress */
+
+.guide-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.guide-title {
+  min-width: 0;
+}
+
+.guide-actions {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
+.btn.small {
+  padding: 8px 11px;
+  font-size: 12.5px;
+}
+
+.quiz-progress-wrap {
+  margin-bottom: 16px;
+}
+
+.quiz-progress-text {
+  margin: 0 0 6px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.quiz-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ECE9F5;
+}
+
+.quiz-progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+  transition: width 420ms var(--ease-apple);
+}
+
 /* Footer */
 
 .foot {
