@@ -1,0 +1,73 @@
+  /* Extra AI sections and export */
+
+  function renderSection(panel, index) {
+    const sections = extraSections();
+    const section = sections[index];
+
+    if (!section) {
+      panel.append(el("p", "empty-note", "This section is not available."));
+      return;
+    }
+
+    const block = el("div", "block");
+    block.append(el("h3", "sec-title", section.title || ""));
+    block.append(markdownBlock("div", "md-body", section.body || ""));
+    panel.append(block);
+  }
+
+  function buildGuideMarkdown() {
+    const lines = [];
+    const meta = [guideLevel, guideLanguage].filter(Boolean).join(", ");
+
+    lines.push("# " + (kit.title || "Study guide"), "");
+    if (meta) lines.push("_" + meta + "_", "");
+
+    if (kit.summary) lines.push("## Overview", "", kit.summary, "");
+
+    if ((kit.key_ideas || []).length) {
+      lines.push("### Key ideas", "");
+      kit.key_ideas.forEach((item) => lines.push("- " + item));
+      lines.push("");
+    }
+
+    if ((kit.takeaways || []).length) {
+      lines.push("### Key takeaways", "");
+      kit.takeaways.forEach((item) => lines.push("- " + item));
+      lines.push("");
+    }
+
+    extraSections().forEach((section) => lines.push("## " + section.title, "", section.body, ""));
+
+    if ((kit.mnemonics || []).length) {
+      lines.push("## Mnemonics", "");
+      kit.mnemonics.forEach((item) => {
+        lines.push("### " + item.concept, "", "**" + item.mnemonic + "**", "");
+        if (item.why_it_works) lines.push("Why it works: " + item.why_it_works, "");
+      });
+    }
+
+    if ((kit.explanations || []).length) {
+      lines.push("## Explanations", "");
+      kit.explanations.forEach((item) => {
+        lines.push("### " + item.concept, "", item.explanation, "");
+        if (item.example) lines.push("> Example: " + item.example, "");
+      });
+    }
+
+    if ((kit.flashcards || []).length) {
+      lines.push("## Flashcards", "");
+      kit.flashcards.forEach((item, index) => {
+        lines.push((index + 1) + ". **Q:** " + item.question, "   **A:** " + item.answer);
+      });
+      lines.push("");
+    }
+
+    if ((kit.quiz || []).length) {
+      lines.push("## Quiz", "");
+      kit.quiz.forEach((item, index) => {
+        lines.push("### " + (index + 1) + ". " + item.question, "");
+        (item.options || []).forEach((option, optionIndex) => {
+          lines.push("- " + (OPTION_LETTERS[optionIndex] || optionIndex + 1) + ") " + option);
+        });
+        const correct = Number(item.answer_index);
+        const letter = OPTION_LETTERS[correct] || String(correct + 1);

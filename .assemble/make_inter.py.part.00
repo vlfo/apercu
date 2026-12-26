@@ -1,0 +1,30 @@
+"""Build the guide front-end state without the quiz progress bar and the .md download.
+
+Usage: python3 make_inter.py <final_static_dir> <out_dir>
+"""
+import sys
+from pathlib import Path
+
+
+def replace_once(text, old, new):
+    if text.count(old) != 1:
+        raise SystemExit("pattern not found exactly once: " + repr(old[:60]))
+    return text.replace(old, new)
+
+
+app = (Path(sys.argv[1]) / "app.js").read_text(encoding="utf-8")
+css = (Path(sys.argv[1]) / "styles.css").read_text(encoding="utf-8")
+
+app = replace_once(
+    app,
+    '''    const actions = el("div", "guide-actions");
+    const download = el("button", "btn quiet small", "Download .md");
+    download.type = "button";
+    download.addEventListener("click", downloadMarkdown);
+    actions.append(download);
+    headTop.append(titleWrap, actions);
+    head.append(headTop);''',
+    '''    headTop.append(titleWrap);
+    head.append(headTop);''')
+
+start = app.index("  function buildGuideMarkdown() {")

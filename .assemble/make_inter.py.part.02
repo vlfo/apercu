@@ -1,0 +1,17 @@
+    if (progressText) progressText.textContent = answered + " of " + quiz.length + " answered";
+    if (progressFill) progressFill.style.width = Math.round((answered / quiz.length) * 100) + "%";
+
+    const score = $("quiz-score");''',
+    '''    const answered = Object.keys(quizState).length;
+
+    const score = $("quiz-score");''')
+
+start = css.index("/* Guide actions and quiz progress */")
+end = css.index("/* Footer */")
+css = css[:start] + css[end:]
+
+out = Path(sys.argv[2])
+out.mkdir(parents=True, exist_ok=True)
+(out / "app.js").write_text(app, encoding="utf-8")
+(out / "styles.css").write_text(css, encoding="utf-8")
+print("intermediate written")

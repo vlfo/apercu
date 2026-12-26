@@ -1,0 +1,27 @@
+end = app.index("  /* Quiz */")
+app = app[:start] + app[end:]
+app = replace_once(
+    app,
+    "  /* Extra AI sections and export */\n\n  function renderSection",
+    "  /* Extra AI sections */\n\n  function renderSection")
+
+app = replace_once(
+    app,
+    '''    const progress = el("div", "quiz-progress-wrap");
+    const progressText = el("p", "quiz-progress-text", "0 of " + items.length + " answered");
+    progressText.id = "quiz-progress-text";
+    const track = el("div", "quiz-progress");
+    const fill = el("div", "quiz-progress-fill");
+    fill.id = "quiz-progress-fill";
+    track.append(fill);
+    progress.append(progressText, track);
+    panel.append(progress);
+
+    const stack = el("div", "stack");''',
+    '''    const stack = el("div", "stack");''')
+app = replace_once(
+    app,
+    '''    const progressText = $("quiz-progress-text");
+    const progressFill = $("quiz-progress-fill");
+    const answered = Object.keys(quizState).length;
+

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$GITHUB_WORKSPACE"
+
+A=.assemble
+T=/tmp/apercu-publish
+rm -rf "$T" && mkdir -p "$T"
+
+cat $A/server.patch.part.* > "$T/server.patch"
+cat $A/index.patch.part.* > "$T/index.patch"
+cat $A/app.js.part.* > "$T/final-app.js"
+cat $A/styles.css.part.* > "$T/final-styles.css"
+cat $A/make_inter.py.part.* > "$T/make_inter.py"
+
+sha() { sha256sum "$1" | cut -d' ' -f1; }
+check() { if [ "$(sha "$1")" != "$2" ]; then echo "hash mismatch: $1"; exit 1; fi; }
+
+check "$T/final-app.js" ebcbaa17528144817118308181ab341aef9290eebe2624deb0da81964449bb2d
+check "$T/final-styles.css" c8e8bf3a0151822b7de158dd8e0321b868c16eeefbdc78b8f11626a9bfcff9ff
+check "$T/make_inter.py" 0cdc0499a69f21bfcc5825c216b51f3481df12d691e44cc465e32957e167387e
+echo "parts ok"
+
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+# Commit 1: server and page: AI sections, Markdown, 10+ quiz

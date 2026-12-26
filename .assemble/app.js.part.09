@@ -1,0 +1,75 @@
+        lines.push("", "**Answer:** " + letter + (item.explanation ? " - " + item.explanation : ""), "");
+      });
+    }
+
+    lines.push("---", "", "Made with Apercu. Check important facts against your source.", "");
+    return lines.join("\n");
+  }
+
+  function downloadMarkdown() {
+    if (!kit) return;
+
+    const blob = new Blob([buildGuideMarkdown()], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const slug = String(kit.title || "apercu-study-guide")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 60) || "apercu-study-guide";
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = slug + ".md";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  /* Quiz */
+
+  function renderQuiz(panel) {
+    const items = kit.quiz || [];
+
+    if (!items.length) {
+      panel.append(el("p", "empty-note", "Apercu made no quiz questions for this material."));
+      return;
+    }
+
+    const progress = el("div", "quiz-progress-wrap");
+    const progressText = el("p", "quiz-progress-text", "0 of " + items.length + " answered");
+    progressText.id = "quiz-progress-text";
+    const track = el("div", "quiz-progress");
+    const fill = el("div", "quiz-progress-fill");
+    fill.id = "quiz-progress-fill";
+    track.append(fill);
+    progress.append(progressText, track);
+    panel.append(progress);
+
+    const stack = el("div", "stack");
+    stack.id = "quiz-stack";
+
+    items.forEach((item, questionIndex) => {
+      const card = el("article", "card-item quiz-item");
+      card.dataset.q = String(questionIndex);
+
+      const question = el("h3", "quiz-q");
+      question.append(el("span", "qnum", (questionIndex + 1) + "."));
+      question.append(inlineNode("span", "q-text", " " + (item.question || "")));
+      card.append(question);
+
+      const options = el("div", "options");
+
+      (item.options || []).forEach((text, optionIndex) => {
+        const button = el("button", "option");
+        button.type = "button";
+        button.dataset.q = String(questionIndex);
+        button.dataset.a = String(optionIndex);
+
+        const letter = el("span", "opt-letter", OPTION_LETTERS[optionIndex] || String(optionIndex + 1));
+        letter.setAttribute("aria-hidden", "true");
+
+        button.append(letter, inlineNode("span", "", text));
+        button.addEventListener("click", () => answerQuestion(questionIndex, optionIndex));
+        options.append(button);
+      });
+

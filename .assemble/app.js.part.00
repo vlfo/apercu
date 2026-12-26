@@ -1,0 +1,87 @@
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+
+  const MIN_SOURCE_LENGTH = 40;
+  const MAX_SOURCE_LENGTH = 50000;
+  const MAX_FILE_BYTES = 15 * 1024 * 1024;
+  const ALLOWED_EXTENSIONS = new Set(["pdf", "docx", "txt"]);
+  const REQUEST_ABORT_MS = 260000;
+  const SLOW_NOTICE_MS = 20000;
+  const OPTION_LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+  const LEVEL_LABELS = {
+    "Beginner-friendly": "Plain language",
+    Intermediate: "Intermediate",
+    Advanced: "Advanced"
+  };
+
+  const LANGUAGE_CODES = {
+    English: "en",
+    Finnish: "fi",
+    Swedish: "sv",
+    Spanish: "es",
+    German: "de"
+  };
+
+  const TABS = [
+    ["overview", "Overview"],
+    ["mnemonics", "Mnemonics"],
+    ["explanations", "Explanations"],
+    ["flashcards", "Flashcards"],
+    ["quiz", "Quiz"]
+  ];
+
+  const TOO_SLOW_MESSAGE = "The AI service took too long to answer. Your notes are still here, so try again.";
+  const READER_LOAD_PREFIX = "The file reader could not load.";
+
+  const sourceInput = $("source");
+  const fileInput = $("file");
+  const drop = $("drop");
+  const fileError = $("file-error");
+  const form = $("build-form");
+  const buildButton = $("build");
+  const guideView = $("guide-view");
+  const notice = $("notice");
+
+  let selectedFile = null;
+  let kit = null;
+  let guideLevel = "";
+  let guideLanguage = "";
+  let guideLangCode = "en";
+  let activeTab = "overview";
+  let quizState = {};
+  let generating = false;
+  let slowTimer = null;
+  let abortTimer = null;
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  /* Safe Markdown: escape all text first, then add a small set of tags */
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderInline(raw) {
+    const codes = [];
+    let text = escapeHtml(String(raw === undefined || raw === null ? "" : raw).replace(/\u0000/g, "")).replace(/`([^`]+)`/g, (match, code) => {
+      codes.push(code);
+      return "\u0000" + (codes.length - 1) + "\u0000";
+    });
+
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+    text = text.replace(/(^|[\s(])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    text = text.replace(/(^|[\s(])_([^_\n]+)_/g, "$1<em>$2</em>");

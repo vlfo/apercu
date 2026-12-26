@@ -1,0 +1,51 @@
+        if (error && error.name === "AbortError") throw new Error(TOO_SLOW_MESSAGE);
+        throw new Error("Apercu could not reach the server. Check your connection and try again.");
+      }
+
+      let data = null;
+      try {
+        data = await response.json();
+      } catch (error) {
+        if (error && error.name === "AbortError") throw new Error(TOO_SLOW_MESSAGE);
+        throw new Error("The server sent an answer Apercu could not read. Try again.");
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          data && data.error ? data.error : "Apercu could not build the guide. Try again in a moment."
+        );
+      }
+
+      kit = data;
+      quizState = {};
+      activeTab = "overview";
+      guideLevel = LEVEL_LABELS[$("level").value] || "";
+      guideLanguage = $("language").value;
+      guideLangCode = LANGUAGE_CODES[guideLanguage] || "en";
+      renderGuide();
+    } catch (error) {
+      showNotice(error && error.message ? error.message : "Apercu could not build the guide. Try again in a moment.");
+      if (kit) renderGuide();
+      else renderEmpty();
+    } finally {
+      clearTimeout(slowTimer);
+      clearTimeout(abortTimer);
+      generating = false;
+      buildButton.disabled = false;
+      buildButton.textContent = "Build study guide";
+    }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    buildGuide();
+  });
+
+  window.addEventListener("resize", () => requestAnimationFrame(positionIndicator));
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(positionIndicator));
+  }
+
+  updateFileView();
+})();

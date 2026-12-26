@@ -1,0 +1,4 @@
+echo "commit 4 done"
+
+git push origin HEAD:main
+echo "pushed"

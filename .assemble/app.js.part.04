@@ -1,0 +1,91 @@
+      if (text) pages.push(text);
+    }
+
+    return pages.join("\n\n");
+  }
+
+  async function extractText(file) {
+    const extension = extensionOf(file.name);
+
+    if (extension === "txt") {
+      return file.text();
+    }
+
+    if (extension === "docx") {
+      const mammoth = await getDocxReader();
+      const result = await mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+      return result.value || "";
+    }
+
+    if (extension === "pdf") {
+      return readPdf(file);
+    }
+
+    throw new Error("That file type is not supported. Use a PDF, DOCX or TXT file.");
+  }
+
+  /* States */
+
+  function renderEmpty() {
+    guideView.replaceChildren();
+    const wrap = el("div", "empty");
+    wrap.append(
+      el("h2", "", "Your study guide will appear here"),
+      el("p", "", "You get an overview, mnemonics, explanations, flashcards, a quiz of 10 or more questions, and extra sections written for your material.")
+    );
+    guideView.append(wrap);
+  }
+
+  function skeletonRow(dotClass, lineClass) {
+    const row = el("div", "sk-row");
+    row.append(el("span", "sk " + dotClass), el("div", "sk sk-line " + lineClass));
+    return row;
+  }
+
+  function renderLoading(caption) {
+    guideView.replaceChildren();
+
+    const wrap = el("div", "skeleton");
+    wrap.setAttribute("role", "status");
+    wrap.setAttribute("aria-live", "polite");
+
+    const title = el("div", "sk sk-title");
+    title.setAttribute("aria-hidden", "true");
+    const meta = el("div", "sk sk-meta");
+    meta.setAttribute("aria-hidden", "true");
+
+    const tabs = el("div", "sk-tabs");
+    tabs.setAttribute("aria-hidden", "true");
+    for (let index = 0; index < 7; index += 1) tabs.append(el("span", "sk"));
+
+    const body = el("div", "sk-body");
+    body.setAttribute("aria-hidden", "true");
+    ["w-100", "w-94", "w-64"].forEach((width) => {
+      body.append(el("div", "sk sk-line " + width));
+    });
+    body.append(el("div", "sk sk-sub"));
+    ["w-96", "w-88", "w-96", "w-72"].forEach((width) => {
+      body.append(skeletonRow("sk-dot", width));
+    });
+
+    const box = el("div", "sk-box");
+    box.setAttribute("aria-hidden", "true");
+    box.append(el("div", "sk sk-sub"));
+    ["w-88", "w-96", "w-64"].forEach((width) => {
+      box.append(skeletonRow("sk-dot", width));
+    });
+    body.append(box);
+
+    const text = el(
+      "p",
+      "loading-text",
+      caption || "Building your study guide. This can take a minute or two."
+    );
+    text.id = "loading-text";
+
+    wrap.append(title, meta, tabs, body, text);
+    guideView.append(wrap);
+  }
+
+  /* Guide */
+

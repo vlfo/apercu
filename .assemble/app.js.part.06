@@ -1,0 +1,79 @@
+  function positionIndicator() {
+    const indicator = guideView.querySelector(".tab-indicator");
+    const tab = guideView.querySelector('[role="tab"][aria-selected="true"]');
+
+    if (!indicator || !tab) return;
+
+    indicator.style.width = tab.offsetWidth + "px";
+    indicator.style.transform =
+      "translate3d(" + tab.offsetLeft + "px," + (tab.offsetTop + tab.offsetHeight - 2) + "px,0)";
+  }
+
+  function selectTab(id, focusTab) {
+    if (!guideTabs().some(([tabId]) => tabId === id)) return;
+    activeTab = id;
+
+    guideView.querySelectorAll('[role="tab"]').forEach((tab) => {
+      const selected = tab.dataset.tab === id;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected && focusTab) tab.focus();
+    });
+
+    const panel = $("panel");
+    if (panel) renderPanel(panel);
+    positionIndicator();
+  }
+
+  function renderPanel(panel) {
+    panel.replaceChildren();
+    panel.setAttribute("aria-labelledby", "tab-" + activeTab);
+
+    if (activeTab === "overview") renderOverview(panel);
+    else if (activeTab === "mnemonics") renderMnemonics(panel);
+    else if (activeTab === "explanations") renderExplanations(panel);
+    else if (activeTab === "flashcards") renderFlashcards(panel);
+    else if (activeTab.indexOf("section-") === 0) renderSection(panel, Number(activeTab.slice(8)));
+    else renderQuiz(panel);
+
+    panel.classList.remove("panel-enter");
+    void panel.offsetWidth;
+    panel.classList.add("panel-enter");
+  }
+
+  function pointList(items) {
+    const list = el("ul", "points");
+    items.forEach((item) => list.append(inlineNode("li", "", item)));
+    return list;
+  }
+
+  function renderOverview(panel) {
+    if (kit.summary) panel.append(markdownBlock("div", "lead", kit.summary));
+
+    const ideas = kit.key_ideas || [];
+    if (ideas.length) {
+      const block = el("div", "block");
+      block.append(el("h3", "sec-title", "Key ideas"), pointList(ideas));
+      panel.append(block);
+    }
+
+    const takeaways = kit.takeaways || [];
+    if (takeaways.length) {
+      const box = el("div", "takeaways");
+      box.append(el("h3", "sec-title", "Key takeaways"), pointList(takeaways));
+      panel.append(box);
+    }
+
+    if (!panel.childElementCount) {
+      panel.append(el("p", "empty-note", "This guide has no overview text."));
+    }
+  }
+
+  function renderMnemonics(panel) {
+    const items = kit.mnemonics || [];
+
+    if (!items.length) {
+      panel.append(el("p", "empty-note", "Apercu found no useful mnemonics in this material."));
+      return;
+    }
+

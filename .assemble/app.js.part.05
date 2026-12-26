@@ -1,0 +1,80 @@
+  function renderGuide() {
+    guideView.replaceChildren();
+
+    const head = el("div", "guide-head");
+    head.lang = guideLangCode;
+
+    const headTop = el("div", "guide-top");
+    const titleWrap = el("div", "guide-title");
+    titleWrap.append(el("h2", "", kit.title || "Your study guide"));
+
+    const meta = [guideLevel, guideLanguage].filter(Boolean).join(", ");
+
+    if (meta) {
+      titleWrap.append(el("p", "guide-meta", meta));
+    }
+
+    const actions = el("div", "guide-actions");
+    const download = el("button", "btn quiet small", "Download .md");
+    download.type = "button";
+    download.addEventListener("click", downloadMarkdown);
+    actions.append(download);
+    headTop.append(titleWrap, actions);
+    head.append(headTop);
+
+    const tablist = el("div", "tabs");
+    tablist.setAttribute("role", "tablist");
+    tablist.setAttribute("aria-label", "Study guide sections");
+
+    const tabs = guideTabs();
+
+    tabs.forEach(([id, label]) => {
+      const tab = el("button", "tab", label);
+      tab.type = "button";
+      tab.id = "tab-" + id;
+      tab.dataset.tab = id;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", "panel");
+      tab.setAttribute("aria-selected", String(id === activeTab));
+      tab.tabIndex = id === activeTab ? 0 : -1;
+      tab.addEventListener("click", () => selectTab(id));
+      tablist.append(tab);
+    });
+
+    const indicator = el("div", "tab-indicator");
+    indicator.setAttribute("aria-hidden", "true");
+    tablist.append(indicator);
+
+    tablist.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+
+      const ids = guideTabs().map(([id]) => id);
+      let index = ids.indexOf(activeTab);
+
+      if (event.key === "ArrowLeft") index = (index - 1 + ids.length) % ids.length;
+      if (event.key === "ArrowRight") index = (index + 1) % ids.length;
+      if (event.key === "Home") index = 0;
+      if (event.key === "End") index = ids.length - 1;
+
+      selectTab(ids[index], true);
+    });
+
+    const panel = el("div", "panel");
+    panel.id = "panel";
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", "tab-" + activeTab);
+    panel.lang = guideLangCode;
+    panel.tabIndex = 0;
+
+    guideView.append(head, tablist, panel);
+    renderPanel(panel);
+
+    positionIndicator();
+    requestAnimationFrame(positionIndicator);
+
+    guideView.classList.remove("view-enter");
+    void guideView.offsetWidth;
+    guideView.classList.add("view-enter");
+  }
+

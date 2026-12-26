@@ -1,0 +1,89 @@
+    const stack = el("div", "stack");
+
+    items.forEach((item) => {
+      const card = el("article", "card-item");
+
+      if (item.concept) card.append(inlineNode("h3", "card-title", item.concept));
+      if (item.mnemonic) card.append(markdownBlock("div", "cue", item.mnemonic));
+
+      if (item.why_it_works) {
+        card.append(markdownBlock("p", "note", "**Why it works:** " + item.why_it_works));
+      }
+
+      stack.append(card);
+    });
+
+    panel.append(stack);
+  }
+
+  function renderExplanations(panel) {
+    const items = kit.explanations || [];
+
+    if (!items.length) {
+      panel.append(el("p", "empty-note", "Apercu found no explanations in this material."));
+      return;
+    }
+
+    const stack = el("div", "stack");
+
+    items.forEach((item) => {
+      const card = el("article", "card-item");
+
+      if (item.concept) card.append(inlineNode("h3", "card-title", item.concept));
+      if (item.explanation) card.append(markdownBlock("div", "", item.explanation));
+
+      if (item.example) {
+        const example = el("div", "example");
+        example.append(el("span", "", "Example"), markdownBlock("div", "", item.example));
+        card.append(example);
+      }
+
+      stack.append(card);
+    });
+
+    panel.append(stack);
+  }
+
+  function renderFlashcards(panel) {
+    const items = kit.flashcards || [];
+
+    if (!items.length) {
+      panel.append(el("p", "empty-note", "Apercu made no flashcards for this material."));
+      return;
+    }
+
+    const stack = el("div", "stack");
+
+    items.forEach((item, index) => {
+      const card = el("article", "card-item flashcard");
+      const answerId = "flash-answer-" + index;
+
+      card.append(markdownBlock("div", "flash-q", item.question || ""));
+
+      const toggle = el("button", "flash-toggle", "Show answer");
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", answerId);
+
+      const answer = el("div", "flash-a");
+      answer.id = answerId;
+      answer.setAttribute("aria-hidden", "true");
+
+      const inner = el("div", "flash-a-inner");
+      inner.append(markdownBlock("div", "flash-md", item.answer || ""));
+      answer.append(inner);
+
+      toggle.addEventListener("click", () => {
+        const open = card.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "Hide answer" : "Show answer";
+        answer.setAttribute("aria-hidden", String(!open));
+      });
+
+      card.append(toggle, answer);
+      stack.append(card);
+    });
+
+    panel.append(stack);
+  }
+

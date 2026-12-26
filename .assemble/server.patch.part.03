@@ -1,0 +1,55 @@
+ def parse_model_json(content):
+@@ -340,7 +373,15 @@
+             "The AI service sent an incomplete guide. Try again."
+         )
+ 
+-    return normalize_kit(data)
++    kit = normalize_kit(data)
++
++    if len(kit["quiz"]) < MIN_QUIZ_QUESTIONS:
++        print("Model sent too few quiz questions:", len(kit["quiz"]))
++        raise GuideError(
++            "The AI service sent too few quiz questions. Try again."
++        )
++
++    return kit
+ 
+ def extract_message_text(message, finish_reason):
+     content = message.get("content")
+@@ -535,6 +576,15 @@
+ 
+         return ""
+ 
++    def trusted_request(self):
++        site = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
++
++        if site and site not in ("same-origin", "none"):
++            return False
++
++        requested = (self.headers.get("X-Requested-With") or "").strip().lower()
++        return requested == "apercu"
++
+     def serve_static(self, relative):
+         relative = unquote(relative)
+ 
+@@ -659,6 +709,20 @@
+             self.send_error(404)
+             return
+ 
++        if not self.trusted_request():
++            self.send_json(403, {
++                "error": "The request could not be read. Reload the page and try again."
++            })
++            return
++
++        content_type = (self.headers.get("Content-Type") or "").lower()
++
++        if "application/json" not in content_type:
++            self.send_json(415, {
++                "error": "The request could not be read. Reload the page and try again."
++            })
++            return
++
+         if not API_KEY:
+             print("NVIDIA_API_KEY is missing. Add it to .env and restart Apercu.")
+             self.send_json(503, {
