@@ -130,8 +130,6 @@ A successful reply is JSON with `title`, `summary`, `key_ideas`, `takeaways`, `m
 5. Select **Download .md** to save the guide.
 6. Optional: open `/api/health` to confirm the model names and that a key is loaded.
 
-A hosted demo of the same app runs at <https://hackathon-yatizm-preview.freebuff.site/>. It allows 10 builds per minute and 60 builds per hour for each visitor address.
-
 ## AI service
 
 - Apercu sends the submitted text to the NVIDIA integrate API at `https://integrate.api.nvidia.com/v1/chat/completions`. You need your own NVIDIA account and API key.
