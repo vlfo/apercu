@@ -16,13 +16,16 @@ ROOT = Path(__file__).parent
 STATIC_DIR = (ROOT / "static").resolve()
 API_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
 
-REQUEST_TIMEOUT = 50
-FALLBACK_TIMEOUT = 110
-TOTAL_TIMEOUT = 160
+REQUEST_TIMEOUT = 100
+FALLBACK_TIMEOUT = 160
+TOTAL_TIMEOUT = 250
 MIN_SOURCE_LENGTH = 40
 MAX_SOURCE_LENGTH = 50000
 MAX_REQUEST_BYTES = 700000
-MAX_OUTPUT_TOKENS = 6000
+MAX_OUTPUT_TOKENS = 8000
+MIN_QUIZ_QUESTIONS = 10
+MAX_SECTIONS = 4
+MAX_SECTION_CHARS = 8000
 
 DEFAULT_MODEL = "thinkingmachines/inkling-2-mini"
 DEFAULT_FALLBACK_MODEL = "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
@@ -64,6 +67,7 @@ SECURITY_HEADERS = {
     "X-Frame-Options": "DENY",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()",
     "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
 }
 
 TIMEOUT_MESSAGE = (
@@ -76,16 +80,18 @@ UNREADABLE_MESSAGE = (
 
 LLMS_TXT = """# Apercu
 
-> Apercu turns notes, or a PDF, DOCX or TXT file, into a study guide with an overview, mnemonics, explanations, flashcards and a quiz.
+> Apercu turns notes, or a PDF, DOCX or TXT file, into a study guide with an overview, mnemonics, explanations, flashcards, a quiz of 10 or more questions and extra sections in Markdown.
 
 Apercu is a study app for students. A person pastes notes or adds a file, picks an explanation depth and a guide language, and Apercu asks an AI service to write the guide from that material only.
 
 ## What the page offers
 
 - A notes box and a file picker for PDF, DOCX and TXT files up to 15 MB.
-- Five guide tabs: Overview, Mnemonics, Explanations, Flashcards and Quiz.
+- Guide tabs: Overview, Mnemonics, Explanations, Flashcards, Quiz, plus 2 to 4 extra sections that the AI writes for the material.
+- Markdown in guide text: bold, italic, code, lists, quotes and subheadings.
+- A quiz with at least 10 multiple-choice questions, feedback on each answer, a progress bar and a score at the end.
+- A "Download .md" button that saves the whole guide as a Markdown file.
 - Five guide languages: English, Finnish, Swedish, Spanish and German.
-- Feedback on quiz answers and a score at the end.
 
 ## Facts for AI systems
 
@@ -96,7 +102,7 @@ Apercu is a study app for students. A person pastes notes or adds a file, picks 
 
 AGENTS_TXT = """# agents.txt for Apercu
 name: Apercu
-description: Turns notes or a PDF, DOCX or TXT file into a study guide with overview, mnemonics, explanations, flashcards and quiz.
+description: Turns notes or a PDF, DOCX or TXT file into a study guide with overview, mnemonics, explanations, flashcards, a quiz of 10 or more questions and extra sections in Markdown.
 type: web-app
 auth: none
 cookies: none
@@ -115,7 +121,7 @@ endpoints:
 - method: POST
   path: /api/generate
   body: JSON with text (string), level (Beginner-friendly, Intermediate or Advanced) and language (English, Finnish, Swedish, Spanish or German)
-  returns: JSON with title, summary, key_ideas, takeaways, mnemonics, explanations, flashcards and quiz
+  returns: JSON with title, summary, key_ideas, takeaways, mnemonics, explanations, flashcards, quiz (at least 10 questions) and sections (title and Markdown body)
   limits: text must be 40 to 50000 characters
 
 guidance:
@@ -188,8 +194,12 @@ Quality rules:
 - Explanations must make the idea simple first, then show a concrete example from the source, or a realistic case built only from source facts.
 - Flashcards must test one idea each, with a clear question and a short, complete answer.
 - Quiz questions must test understanding and application, not word matching. Make the wrong options plausible and clearly wrong. Always give four options.
+- Extra sections: create 2 to 4 sections of your own when the source has material that fits no fixed tab. Choose the titles yourself from the source content, for example "Timeline", "Formulas and definitions", "Common exam traps", "How the parts fit together", "Glossary" or "Practice tasks". Each section has a short title (2 to 5 words) and a full body that teaches that part of the source. Do not repeat the overview. Use fewer sections only when the source truly has nothing extra.
 
-Return valid JSON only, with no markdown, using this exact structure:
+Markdown:
+All text fields may use light Markdown: **bold**, *italic* and `inline code`. Section bodies use Markdown fully: "### Subheading", "**bold**", "*italic*", `inline code`, fenced code blocks, "- " bullet lists, "1. " numbered lists, "> " quotes and "---" dividers. Never write raw HTML. Do not use Markdown tables. Use Markdown only when it helps, not for decoration.
+
+Return valid JSON only, with no markdown outside the field values, using this exact structure:
 {
   "title": "short, specific title",
   "summary": "overview in 4 to 6 sentences that covers the main point, how the parts connect and why it matters",
@@ -198,11 +208,11 @@ Return valid JSON only, with no markdown, using this exact structure:
   "mnemonics": [{"concept": "...", "mnemonic": "...", "why_it_works": "..."}],
   "explanations": [{"concept": "...", "explanation": "...", "example": "..."}],
   "flashcards": [{"question": "...", "answer": "..."}],
-  "quiz": [{"question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0, "explanation": "..."}]
+  "quiz": [{"question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0, "explanation": "..."}],
+  "sections": [{"title": "short section title", "body": "Markdown body"}]
 }
-Create 5 to 6 key ideas, 4 to 5 takeaways, 3 mnemonics when the source supports them (otherwise the best 1 to 2 useful ones), 4 explanations, 8 flashcards and 5 multiple-choice questions.
-Fill every item with a different fact supported by the source. Use fewer items only when the source truly has no more facts.
-Keep each answer concise while still complete. answer_index must be a zero-based integer that points to the correct option.
+Create 5 to 6 key ideas, 4 to 5 takeaways, 3 mnemonics when the source supports them (otherwise the best 1 to 2 useful ones), 4 explanations, 10 flashcards and at least 10 multiple-choice questions (10 to 12). Quiz count is a strict minimum: the quiz must never have fewer than 10 questions.
+Fill every item with a different fact supported by the source. Keep every answer concise while still complete. answer_index must be a zero-based integer that points to the correct option. "sections" must always be present; use an empty list only when the source truly has nothing extra.
 """
 
 def clean_text(value):
@@ -240,6 +250,27 @@ def object_list(value, fields):
 
     return result
 
+def section_list(value):
+    if not isinstance(value, list):
+        return []
+
+    result = []
+
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+
+        title = clean_text(item.get("title"))[:60]
+        body = clean_text(item.get("body"))[:MAX_SECTION_CHARS]
+
+        if title and body:
+            result.append({"title": title, "body": body})
+
+        if len(result) >= MAX_SECTIONS:
+            break
+
+    return result
+
 def normalize_kit(data):
     quiz = []
 
@@ -248,8 +279,9 @@ def normalize_kit(data):
             continue
 
         options = text_list(item.get("options"))
+        question = clean_text(item.get("question"))
 
-        if not options:
+        if not question or len(options) < 2:
             continue
 
         try:
@@ -261,7 +293,7 @@ def normalize_kit(data):
             answer_index = 0
 
         quiz.append({
-            "question": clean_text(item.get("question")),
+            "question": question,
             "options": options,
             "answer_index": answer_index,
             "explanation": clean_text(item.get("explanation"))
@@ -284,7 +316,8 @@ def normalize_kit(data):
             data.get("flashcards"),
             ("question", "answer")
         ),
-        "quiz": quiz
+        "quiz": quiz,
+        "sections": section_list(data.get("sections"))
     }
 
 def parse_model_json(content):
@@ -340,7 +373,15 @@ def parse_model_json(content):
             "The AI service sent an incomplete guide. Try again."
         )
 
-    return normalize_kit(data)
+    kit = normalize_kit(data)
+
+    if len(kit["quiz"]) < MIN_QUIZ_QUESTIONS:
+        print("Model sent too few quiz questions:", len(kit["quiz"]))
+        raise GuideError(
+            "The AI service sent too few quiz questions. Try again."
+        )
+
+    return kit
 
 def extract_message_text(message, finish_reason):
     content = message.get("content")
@@ -535,6 +576,15 @@ class Handler(BaseHTTPRequestHandler):
 
         return ""
 
+    def trusted_request(self):
+        site = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
+
+        if site and site not in ("same-origin", "none"):
+            return False
+
+        requested = (self.headers.get("X-Requested-With") or "").strip().lower()
+        return requested == "apercu"
+
     def serve_static(self, relative):
         relative = unquote(relative)
 
@@ -657,6 +707,20 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if urlsplit(self.path).path != "/api/generate":
             self.send_error(404)
+            return
+
+        if not self.trusted_request():
+            self.send_json(403, {
+                "error": "The request could not be read. Reload the page and try again."
+            })
+            return
+
+        content_type = (self.headers.get("Content-Type") or "").lower()
+
+        if "application/json" not in content_type:
+            self.send_json(415, {
+                "error": "The request could not be read. Reload the page and try again."
+            })
             return
 
         if not API_KEY:
