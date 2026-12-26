@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apercu: study guides from your notes</title>
+  <meta name="description" content="Turn your notes or a PDF, DOCX or TXT file into a study guide with an overview, mnemonics, explanations, flashcards and a quiz.">
+  <meta name="theme-color" content="#F6F5FB">
+  <link rel="canonical" href="__SITE_URL__/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Apercu">
+  <meta property="og:title" content="Apercu: study guides from your notes">
+  <meta property="og:description" content="Turn your notes or a file into a study guide with mnemonics, explanations, flashcards and a quiz.">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:image" content="__SITE_URL__/static/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Apercu logo and the words Turn your notes into a study guide.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apercu: study guides from your notes">
+  <meta name="twitter:description" content="Turn your notes or a file into a study guide with mnemonics, explanations, flashcards and a quiz.">
+  <meta name="twitter:image" content="__SITE_URL__/static/og-image.png">
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/static/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/static/icons/icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/static/fonts/clash-display-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/clash-display-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Apercu home">
+      <img src="/static/logo.svg" width="38" height="38" alt="">
+      <span>Apercu</span>
+    </a>
+  </header>
+
+  <main class="layout">
+    <section class="intake" aria-labelledby="page-title">
+      <h1 id="page-title">Turn your notes into a study guide.</h1>
+
+      <form class="card form" id="build-form" novalidate>
+        <div class="field" id="notes-field">
+          <label class="label" for="source">Notes</label>
+          <textarea class="textarea" id="source" placeholder="Paste notes, a reading, or class material"></textarea>
+        </div>
+
+        <div class="drop" id="drop">
+          <div class="drop-empty" id="drop-empty">
+            <div class="drop-copy">
+              <strong>Drop a file here</strong>
+              <span>PDF, DOCX or TXT, <span class="nowrap">up to 15 MB</span></span>
+            </div>
+            <button type="button" class="btn quiet" id="choose">Choose file</button>
+          </div>
+          <div class="drop-file" id="drop-file" hidden>
+            <div class="drop-copy">
+              <strong id="file-name"></strong>
+              <span id="file-size"></span>
+            </div>
+            <button type="button" class="btn quiet" id="remove">Remove</button>
+          </div>
+        </div>
+        <input id="file" type="file" accept=".pdf,.docx,.txt" hidden>
+        <p class="file-error" id="file-error" role="alert" hidden></p>
+
+        <div class="row">
+          <div class="field">
+            <label class="label" for="level">Explanation depth</label>
+            <select class="select" id="level">
+              <option value="Beginner-friendly">Plain language</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="language">Guide language</label>
+            <select class="select" id="language">
+              <option>English</option>
+              <option>Finnish</option>
+              <option>Swedish</option>
+              <option>Spanish</option>
+              <option>German</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn primary" id="build" type="submit">Build study guide</button>
+        <p class="privacy">Apercu sends your text to an AI service. Do not upload private material.</p>
+      </form>
+    </section>
+
+    <section class="card guide" id="guide" aria-label="Study guide">
+      <div class="notice" id="notice" role="alert" hidden></div>
+      <div id="guide-view">
+        <div class="empty">
+          <h2>Your study guide will appear here</h2>
+          <p>You get an overview, mnemonics, explanations, flashcards and a quiz from the material you add.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Apercu can make mistakes. Check important facts against your source.</p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Apercu needs JavaScript to build study guides. Turn it on and reload the page.</p>
+  </noscript>
+</body>
+</html>
