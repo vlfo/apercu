@@ -6,7 +6,7 @@ These are the visual assets of the Apercu page. They are self-hosted so the page
 | --- | --- |
 | `logo.svg` | Header logo and SVG favicon |
 | `icons/favicon-32.png` | 32 px browser favicon (also served at `/favicon.ico`) |
-| `icons/apple-touch-icon.png` | 180 px home screen icon for iOS |
+| `icons/icon-180.png` | 180 px home screen icon for iOS (the `apple-touch-icon` link points to it) |
 | `icons/icon-192.png` | 192 px web app icon for `site.webmanifest` |
 
 ## Logo
