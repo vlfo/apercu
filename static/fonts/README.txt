@@ -11,4 +11,4 @@ These files are subsets of the original fonts. They keep Basic Latin,
 Latin-1 (covers English, Finnish, Swedish, Spanish and German), general
 punctuation (quotes, dashes, ellipsis) and the euro and trademark signs.
 
-The font files are not stored in this repository. See static/README.md.
+The font files are stored in this folder. See static/README.md.
