@@ -17,7 +17,6 @@ MSG
 echo "commit 1 done"
 
 # Commit 2: front-end with Markdown and AI section tabs (no progress bar, no download)
-python3 "$T/make_inter.py" static "$T/inter"
-cp "$T/inter/app.js" static/app.js
-cp "$T/inter/styles.css" static/styles.css
-node --check static/app.js
+mkdir -p "$T/final"
+cp "$T/final-app.js" "$T/final/app.js"
+cp "$T/final-styles.css" "$T/final/styles.css"

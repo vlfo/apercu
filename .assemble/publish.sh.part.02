@@ -1,3 +1,7 @@
+python3 "$T/make_inter.py" "$T/final" "$T/inter"
+cp "$T/inter/app.js" static/app.js
+cp "$T/inter/styles.css" static/styles.css
+node --check static/app.js
 git add static/app.js static/styles.css
 git commit -q -F - <<'MSG'
 Add the guide script and styles with Markdown and AI sections
@@ -21,8 +25,3 @@ Add a Download .md button and a quiz progress bar
 MSG
 echo "commit 3 done"
 
-# Commit 4: remove the temporary build parts and this workflow
-git rm -r -q .assemble .github/workflows/assemble.yml
-git commit -q -F - <<'MSG'
-Remove the temporary build parts and publish workflow
-MSG
