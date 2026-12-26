@@ -27,6 +27,7 @@ MAX_SOURCE_LENGTH = 50000
 MAX_REQUEST_BYTES = 700000
 MAX_OUTPUT_TOKENS = 8000
 MIN_QUIZ_QUESTIONS = 10
+QUIZ_OPTION_COUNT = 4
 MAX_SECTIONS = 4
 MAX_SECTION_CHARS = 8000
 
@@ -266,7 +267,7 @@ Quality rules:
 - Mnemonics must fit the exact facts in the source. Use real memory techniques: acronym, first-letter sentence, vivid story, rhyme, number pattern or analogy. A mnemonic must help recall the actual content, not just restate it. Never force a bad mnemonic.
 - Explanations must make the idea simple first, then show a concrete example from the source, or a realistic case built only from source facts.
 - Flashcards must test one idea each, with a clear question and a short, complete answer.
-- Quiz questions must test understanding and application, not word matching. Make the wrong options plausible and clearly wrong. Always give four options.
+- Quiz questions must test understanding and application, not word matching. Make the wrong options plausible and clearly wrong. Always give exactly four options.
 - Extra sections: create 2 to 4 sections of your own when the source has material that fits no fixed tab. Choose the titles yourself from the source content, for example "Timeline", "Formulas and definitions", "Common exam traps", "How the parts fit together", "Glossary" or "Practice tasks". Each section has a short title (2 to 5 words) and a full body that teaches that part of the source. Do not repeat the overview. Use fewer sections only when the source truly has nothing extra.
 
 Markdown:
@@ -285,7 +286,7 @@ Return valid JSON only, with no markdown outside the field values, using this ex
   "sections": [{"title": "short section title", "body": "Markdown body"}]
 }
 Create 5 to 6 key ideas, 4 to 5 takeaways, 3 mnemonics when the source supports them (otherwise the best 1 to 2 useful ones), 4 explanations, 10 flashcards and at least 10 multiple-choice questions (10 to 12). Quiz count is a strict minimum: the quiz must never have fewer than 10 questions.
-Fill every item with a different fact supported by the source. Keep every answer concise while still complete. answer_index must be a zero-based integer that points to the correct option. "sections" must always be present; use an empty list only when the source truly has nothing extra.
+Fill every item with a different fact supported by the source. Keep every answer concise while still complete. answer_index must be a zero-based integer from 0 to 3 that points to the correct option. "sections" must always be present; use an empty list only when the source truly has nothing extra.
 """
 
 def clean_text(value):
@@ -344,6 +345,23 @@ def section_list(value):
 
     return result
 
+def quiz_answer_index(value, option_count):
+    """Return a valid option index, or None when the value cannot be used."""
+    if isinstance(value, bool):
+        return None
+
+    if isinstance(value, int):
+        index = value
+    elif isinstance(value, str) and value.strip().isdigit():
+        index = int(value.strip())
+    else:
+        return None
+
+    if 0 <= index < option_count:
+        return index
+
+    return None
+
 def normalize_kit(data):
     quiz = []
 
@@ -353,17 +371,14 @@ def normalize_kit(data):
 
         options = text_list(item.get("options"))
         question = clean_text(item.get("question"))
+        answer_index = quiz_answer_index(item.get("answer_index"), len(options))
 
-        if not question or len(options) < 2:
+        if (
+            not question
+            or len(options) != QUIZ_OPTION_COUNT
+            or answer_index is None
+        ):
             continue
-
-        try:
-            answer_index = int(item.get("answer_index", 0))
-        except (TypeError, ValueError):
-            answer_index = 0
-
-        if not 0 <= answer_index < len(options):
-            answer_index = 0
 
         quiz.append({
             "question": question,
