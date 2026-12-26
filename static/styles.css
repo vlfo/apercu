@@ -24,17 +24,17 @@
 
 :root {
   color-scheme: light;
-  --paper: #F2F1EC;
+  --paper: #FFFFFF;
   --surface: #FFFFFF;
-  --ink: #1B211D;
-  --ink-2: #4B544E;
-  --ink-3: #6A736C;
-  --line: #D9DAD2;
-  --line-strong: #C0C2B8;
-  --brand: #1E4A39;
-  --brand-dark: #143528;
-  --brand-soft: #E7EFE8;
-  --brand-softer: #F4F6F2;
+  --ink: #1B1725;
+  --ink-2: #4B4660;
+  --ink-3: #6E6885;
+  --line: #E5E1F0;
+  --line-strong: #C7BFE0;
+  --brand: #6D3FD1;
+  --brand-dark: #5528B8;
+  --brand-soft: #EEE8FB;
+  --brand-softer: #F8F5FE;
   --green: #1B5E3F;
   --green-bg: #E9F3EC;
   --green-line: #A9D3BC;
@@ -198,7 +198,7 @@ button {
 }
 
 .textarea:hover {
-  border-color: #9EA298;
+  border-color: #A6A0C0;
 }
 
 .textarea:focus {
@@ -214,7 +214,7 @@ button {
   -webkit-appearance: none;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-s);
-  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%236A736C' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center / 12px 12px;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%236E6885' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center / 12px 12px;
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
@@ -223,7 +223,7 @@ button {
 }
 
 .select:hover {
-  border-color: #9EA298;
+  border-color: #A6A0C0;
 }
 
 .select:focus {
@@ -398,7 +398,7 @@ button {
 }
 
 .sk {
-  background: #E6E7DF;
+  background: #E9E5F5;
   border-radius: 3px;
   animation: sk-pulse 1.8s ease-in-out infinite;
 }
@@ -527,7 +527,7 @@ button {
 }
 
 .sk-box .sk {
-  background: #DFE6DE;
+  background: #E2DCF3;
 }
 
 .sk-box .sk-sub {
@@ -700,9 +700,9 @@ button {
 .takeaways {
   margin-top: 24px;
   padding: 16px 18px;
-  border: 1px solid #D3DDD4;
+  border: 1px solid #DCD5F2;
   border-radius: var(--radius-m);
-  background: #EDF2EC;
+  background: #F5F1FD;
 }
 
 .takeaways .sec-title {
@@ -766,7 +766,7 @@ button {
   margin-top: 10px;
   padding: 10px 12px;
   border-radius: var(--radius-s);
-  background: #F3F4EF;
+  background: #F7F4FD;
 }
 
 .example span {
@@ -936,9 +936,9 @@ button {
 .score {
   margin: 16px 0 0;
   padding: 10px 12px;
-  border: 1px solid #D3DDD4;
+  border: 1px solid #DCD5F2;
   border-radius: var(--radius-s);
-  background: #EDF2EC;
+  background: #F5F1FD;
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
@@ -1002,7 +1002,7 @@ button {
 .md code {
   padding: 1px 5px;
   border-radius: 3px;
-  background: #ECEEE7;
+  background: #F0EBFB;
   color: var(--ink);
   font: 500 0.9em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -1013,7 +1013,7 @@ button {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
-  background: #F3F4EF;
+  background: #F7F4FD;
 }
 
 .md pre code {
@@ -1087,7 +1087,7 @@ button {
   height: 4px;
   overflow: hidden;
   border-radius: 2px;
-  background: #E2E3DB;
+  background: #E8E3F5;
 }
 
 .quiz-progress-fill {

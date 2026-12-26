@@ -151,8 +151,8 @@ WEB_MANIFEST = """{
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F6F5FB",
-  "theme_color": "#F6F5FB",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {"src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
